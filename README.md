@@ -1,7 +1,6 @@
-# Insects Specimen Database
+# Insect Specimen Manager
 
-昆虫標本を管理するためのデータベースアプリケーション。
+昆虫標本を管理するためのデータベース
 
 ## Status
 
-Under development.
