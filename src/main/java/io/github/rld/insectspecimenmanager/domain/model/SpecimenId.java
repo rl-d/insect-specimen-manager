@@ -6,7 +6,7 @@ public record SpecimenId(String value) {
     public SpecimenId {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(
-                "標本IDは空にできません!"
+                "標本IDは必須です!"
             );
         }
     }

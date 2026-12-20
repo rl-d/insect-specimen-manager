@@ -30,6 +30,7 @@ class SpecimenTest {
         Specimen specimen1 = new Specimen(
             new SpecimenId("INS-000001")
         );
+
         Specimen specimen2 = new Specimen(
             new SpecimenId("INS-000001"));
 
@@ -41,6 +42,7 @@ class SpecimenTest {
         Specimen specimen1 = new Specimen(
             new SpecimenId("INS-000001")
         );
+
         Specimen specimen2 = new Specimen(
             new SpecimenId("INS-000002")
         );
