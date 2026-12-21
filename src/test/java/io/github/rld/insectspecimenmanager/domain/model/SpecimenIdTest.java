@@ -7,43 +7,49 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class SpecimenIdTest {
 
-    @Test
-    void acceptsValidValue() {
-        SpecimenId id = new SpecimenId("INS-000001");
-        assertEquals("INS-000001", id.value());
-    }
+	// 有効な値によって標本IDを生成できることを検証
+	@Test
+	void acceptsValidValue() {
+		SpecimenId id = new SpecimenId("INS-000001");
+		assertEquals("INS-000001", id.value());
+	}
 
-    @Test
-    void sameValuesAreEqual() {
-        SpecimenId id1 = new SpecimenId("INS-000001");
-        SpecimenId id2 = new SpecimenId("INS-000001");
+	// 同じ値を持つ標本IDが等しいことを検証
+	@Test
+	void sameValuesAreEqual() {
+		SpecimenId id1 = new SpecimenId("INS-000001");
+		SpecimenId id2 = new SpecimenId("INS-000001");
 
-        assertEquals(id1, id2);
-    }
+		assertEquals(id1, id2);
+	}
 
-    @Test
-    void differentValuesAreNotEqual() {
-        SpecimenId id1 = new SpecimenId("INS-000001");
-        SpecimenId id2 = new SpecimenId("INS-000002");
+	// 異なる値を持つ標本IDが等しくないことを検証
+	@Test
+	void differentValuesAreNotEqual() {
+		SpecimenId id1 = new SpecimenId("INS-000001");
+		SpecimenId id2 = new SpecimenId("INS-000002");
 
-        assertNotEquals(id1, id2);
-    }
+		assertNotEquals(id1, id2);
+	}
 
-    @Test
-    void rejectsNull() {
-        assertThrows(IllegalArgumentException.class,
-            () -> new SpecimenId(null));
-    }
+	// nullが拒否されることを検証
+	@Test
+	void rejectsNull() {
+		assertThrows(IllegalArgumentException.class,
+			() -> new SpecimenId(null));
+	}
 
-    @Test
-    void rejectsEmptyValue() {
-        assertThrows(IllegalArgumentException.class,
-            () -> new SpecimenId(""));
-    }
+	// 空文字列が拒否されることを検証
+	@Test
+	void rejectsEmptyValue() {
+		assertThrows(IllegalArgumentException.class,
+			() -> new SpecimenId(""));
+	}
 
-    @Test
-    void rejectsBlankValue() {
-        assertThrows(IllegalArgumentException.class,
-            () -> new SpecimenId("   "));
-    }
+	// 空白のみの文字列が拒否されることを検証
+	@Test
+	void rejectsBlankValue() {
+		assertThrows(IllegalArgumentException.class,
+			() -> new SpecimenId("   "));
+	}
 }
