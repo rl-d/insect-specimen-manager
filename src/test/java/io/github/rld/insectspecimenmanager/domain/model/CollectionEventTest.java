@@ -30,7 +30,12 @@ class CollectionEventTest {
 
 		assertEquals(ID, event.getId());
 		assertEquals(
-			Optional.of(LocalDate.of(2026, 6, 20)),
+			Optional.of(
+				LocalDate.of(
+					2026,
+					6,
+					20)
+				),
 			event.getCollectionDate()
 		);
 
@@ -50,7 +55,11 @@ class CollectionEventTest {
 		);
 
 		assertEquals(
-			Optional.of(new GeoCoordinate(35.2, 139.25)),
+			Optional.of(
+				new GeoCoordinate(
+					35.2,
+					139.25)
+				),
 			event.getCoordinate()
 		);
 
@@ -97,32 +106,56 @@ class CollectionEventTest {
 			() -> assertThrows(
 				IllegalArgumentException.class,
 				() -> new CollectionEvent(
-					ID, null, value, null,
-					null, null, null, null
+					ID,
+					null,
+					value,
+					null,
+					null,
+					null,
+					null,
+					null
 				)
 			),
 
 			() -> assertThrows(
 				IllegalArgumentException.class,
 				() -> new CollectionEvent(
-					ID, null, null, value,
-					null, null, null, null
+					ID,
+					null,
+					null,
+					value,
+					null,
+					null,
+					null,
+					null
 				)
 			),
 
 			() -> assertThrows(
 				IllegalArgumentException.class,
 				() -> new CollectionEvent(
-					ID, null, null, null,
-					value, null, null, null
+					ID,
+					null,
+					null,
+					null,
+					value,
+					null,
+					null,
+					null
 				)
 			),
 
 			() -> assertThrows(
 				IllegalArgumentException.class,
 				() -> new CollectionEvent(
-					ID, null, null, null,
-					null, null, null, value
+					ID,
+					null,
+					null,
+					null,
+					null,
+					null,
+					null,
+					value
 				)
 			)
 		);
@@ -133,8 +166,14 @@ class CollectionEventTest {
 	@ValueSource(doubles = {0.0, -10.0})
 	void acceptsZeroAndNegativeElevation(double elevation) {
 		CollectionEvent event = new CollectionEvent(
-			ID, null, null, null,
-			null, null, elevation, null
+			ID,
+			null,
+			null,
+			null,
+			null,
+			null,
+			elevation,
+			null
 		);
 
 		assertEquals(
@@ -154,8 +193,14 @@ class CollectionEventTest {
 		assertThrows(
 			IllegalArgumentException.class,
 			() -> new CollectionEvent(
-				ID, null, null, null,
-				null, null, elevation, null
+				ID,
+				null,
+				null,
+				null,
+				null,
+				null,
+				elevation,
+				null
 			)
 		);
 	}
@@ -167,7 +212,10 @@ class CollectionEventTest {
 		CollectionEvent second = createEmptyEvent(ID);
 
 		assertEquals(first, second);
-		assertEquals(first.hashCode(), second.hashCode());
+		assertEquals(
+			first.hashCode(),
+			second.hashCode()
+		);
 	}
 
 	// 採集情報が同じでも採集イベントIDが異なれば等しくないことを検証
@@ -225,8 +273,14 @@ class CollectionEventTest {
 		CollectionEventId id
 	) {
 		return new CollectionEvent(
-			id, null, null, null,
-			null, null, null, null
+			id,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null,
+			null
 		);
 	}
 }

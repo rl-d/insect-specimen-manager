@@ -11,7 +11,11 @@ class SpecimenIdTest {
 	@Test
 	void acceptsValidValue() {
 		SpecimenId id = new SpecimenId("INS-000001");
-		assertEquals("INS-000001", id.value());
+
+		assertEquals(
+			"INS-000001",
+			id.value()
+		);
 	}
 
 	// 同じ値を持つ標本IDが等しいことを検証
@@ -35,21 +39,27 @@ class SpecimenIdTest {
 	// nullが拒否されることを検証
 	@Test
 	void rejectsNull() {
-		assertThrows(IllegalArgumentException.class,
-			() -> new SpecimenId(null));
+		assertThrows(
+			IllegalArgumentException.class,
+			() -> new SpecimenId(null)
+		);
 	}
 
 	// 空文字列が拒否されることを検証
 	@Test
 	void rejectsEmptyValue() {
-		assertThrows(IllegalArgumentException.class,
-			() -> new SpecimenId(""));
+		assertThrows(
+			IllegalArgumentException.class,
+			() -> new SpecimenId("")
+		);
 	}
 
 	// 空白のみの文字列が拒否されることを検証
 	@Test
 	void rejectsBlankValue() {
-		assertThrows(IllegalArgumentException.class,
-			() -> new SpecimenId("   "));
+		assertThrows(
+			IllegalArgumentException.class,
+			() -> new SpecimenId("   ")
+		);
 	}
 }
