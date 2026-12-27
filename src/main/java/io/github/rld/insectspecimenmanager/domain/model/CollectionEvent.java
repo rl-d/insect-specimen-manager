@@ -62,7 +62,6 @@ public class CollectionEvent {
 		Double				elevationMeters,
 		String				collectionMethod
 	) {
-
 		if (id == null) {
 			throw new IllegalArgumentException(
 				"採集イベントIDは必須です!"
@@ -94,16 +93,19 @@ public class CollectionEvent {
 	/**
 	 * 任意の文字列属性が空文字列または空白のみでないことを検証
 	 *
-	 * @param value 	検証対象の文字列
-	 * @param fieldName エラーメッセージに使用する属性名
+	 * @param  value 	 検証対象の文字列
+	 * @param  fieldName エラーメッセージに使用する属性名
 	 * @throws IllegalArgumentException
-	 * 					値が空文字列または空白のみの場合
+	 * 					 値が空文字列または空白のみの場合
 	 */
 	private static void validateOptionalText(
 		String value,
 		String fieldName
 	) {
-		if (value != null && value.isBlank()) {
+		if (
+			value != null &&
+			value.isBlank()
+		) {
 			throw new IllegalArgumentException(
 				fieldName + "は空にできません!"
 			);
@@ -124,7 +126,6 @@ public class CollectionEvent {
 	 *
 	 * @return 採集日，不明の場合は空のOptional
 	 */
-
 	public Optional<LocalDate> getCollectionDate() {
 		return Optional.ofNullable(collectionDate);
 	}
@@ -143,7 +144,6 @@ public class CollectionEvent {
 	 *
 	 * @return 採集地詳細，未設定の場合は空のOptional
 	 */
-
 	public Optional<String> getLocalityDetail() {
 		return Optional.ofNullable(localityDetail);
 	}
@@ -188,7 +188,7 @@ public class CollectionEvent {
 	 * 採集イベントIDに基づいて同一性を判定
 	 *
 	 * @param obj 比較対象のオブジェクト
-	 * @return 同じ採集イベントIDを持つ場合はtrue，それ以外はfalse
+	 * @return	  同じ採集イベントIDを持つ場合はtrue，それ以外はfalse
 	 */
 	@Override
 	public boolean equals(Object obj) {
