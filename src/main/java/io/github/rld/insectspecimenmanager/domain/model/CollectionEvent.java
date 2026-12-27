@@ -1,5 +1,7 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.*;
+
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -62,19 +64,17 @@ public class CollectionEvent {
 		Double				elevationMeters,
 		String				collectionMethod
 	) {
-		if (id == null) {
-			throw new IllegalArgumentException(
-				"採集イベントIDは必須です!"
-			);
-		}
+		validateRequired(id, "採集イベントID");
 
 		validateOptionalText(locality,			"採集地");
 		validateOptionalText(localityDetail,	"採集地詳細");
 		validateOptionalText(collector, 		"採集者");
 		validateOptionalText(collectionMethod,	"採集方法");
 
-		if (elevationMeters != null
-			&& !Double.isFinite(elevationMeters)) {
+		if (
+			elevationMeters != null &&
+			!Double.isFinite(elevationMeters)
+		) {
 			throw new IllegalArgumentException(
 				"標高は有限値で指定してください!"
 			);
@@ -88,28 +88,6 @@ public class CollectionEvent {
 		this.coordinate 		= coordinate;
 		this.elevationMeters	= elevationMeters;
 		this.collectionMethod	= collectionMethod;
-	}
-
-	/**
-	 * 任意の文字列属性が空文字列または空白のみでないことを検証
-	 *
-	 * @param  value 	 検証対象の文字列
-	 * @param  fieldName エラーメッセージに使用する属性名
-	 * @throws IllegalArgumentException
-	 * 					 値が空文字列または空白のみの場合
-	 */
-	private static void validateOptionalText(
-		String value,
-		String fieldName
-	) {
-		if (
-			value != null &&
-			value.isBlank()
-		) {
-			throw new IllegalArgumentException(
-				fieldName + "は空にできません!"
-			);
-		}
 	}
 
 	/**

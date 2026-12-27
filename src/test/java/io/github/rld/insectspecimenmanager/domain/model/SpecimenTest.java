@@ -23,17 +23,9 @@ class SpecimenTest {
 	@Test
 	void acceptsValidIds() {
 		SpecimenId id = new SpecimenId("INS-000001");
+		Specimen specimen = new Specimen(id, COLLECTION_EVENT_ID);
 
-		Specimen specimen = new Specimen(
-			id,
-			COLLECTION_EVENT_ID
-		);
-
-		assertEquals(
-			id,
-			specimen.getId()
-		);
-
+		assertEquals(id, specimen.getId());
 		assertEquals(
 			COLLECTION_EVENT_ID,
 			specimen.getCollectionEventId()
@@ -45,10 +37,7 @@ class SpecimenTest {
 	void rejectsNullId() {
 		assertThrows(
 			IllegalArgumentException.class,
-			() -> new Specimen(
-				null,
-				COLLECTION_EVENT_ID
-			)
+			() -> new Specimen(null, COLLECTION_EVENT_ID)
 		);
 	}
 
@@ -77,15 +66,8 @@ class SpecimenTest {
 			OTHER_COLLECTION_EVENT_ID
 		);
 
-		assertEquals(
-			first,
-			second
-		);
-
-		assertEquals(
-			first.hashCode(),
-			second.hashCode()
-		);
+		assertEquals(first, second);
+		assertEquals(first.hashCode(), second.hashCode());
 	}
 
 	// 採集イベントIDが異なっていても標本IDが同じなら等しいことを検証
@@ -101,10 +83,7 @@ class SpecimenTest {
 			COLLECTION_EVENT_ID
 		);
 
-		assertNotEquals(
-			first,
-			second
-		);
+		assertNotEquals(first, second);
 	}
 
 	// 同一インスタンスとの比較で等しいことを検証

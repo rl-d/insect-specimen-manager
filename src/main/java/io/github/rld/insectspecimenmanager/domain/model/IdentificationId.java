@@ -17,10 +17,9 @@ public record IdentificationId(UUID value) {
 	 * 				 値がnullの場合
 	 */
 	public IdentificationId {
-		if (value == null) {
-			throw new IllegalArgumentException(
-				"同定情報IDは必須です!"
-			);
-		}
+		DomainValidation.validateRequired(
+			value,
+			"同定情報ID"
+		);
 	}
 }

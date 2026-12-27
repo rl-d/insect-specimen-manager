@@ -9,17 +9,17 @@ import static org.junit.jupiter.api.Assertions.*;
 // 分類群の生成条件, 親分類群の制約および同一性を検証するクラス
 public class TaxonTest {
 
-	private static final TaxonId ID0 =
+	private static final TaxonId TAXON_ID_1 =
 		new TaxonId(
 			UUID.fromString("00000000-0000-0000-0000-000000000000")
 		);
 
-	private static final TaxonId ID1 =
+	private static final TaxonId TAXON_ID_2 =
 		new TaxonId(
 			UUID.fromString("00000000-0000-0000-0000-000000000001")
 		);
 
-	private static final TaxonId ID2 =
+	private static final TaxonId TAXON_ID_3 =
 		new TaxonId(
 			UUID.fromString("00000000-0000-0000-0000-000000000002")
 		);
@@ -27,22 +27,22 @@ public class TaxonTest {
 	// すべての属性を指定して分類群を生成できることを検証
 	@Test
 	void acceptsCompleteTaxon() {
-		Taxon taxon = createCompleteTaxon(ID0);
+		Taxon taxon = createCompleteTaxon(TAXON_ID_1);
 
-		assertEquals(ID0, taxon.getId());
+		assertEquals(TAXON_ID_1, taxon.getId());
 		assertEquals(TaxonomicRank.SPECIES, taxon.getRank());
 		assertEquals("Prosopocoilus inclinatus", taxon.getScientificName().value());
 		assertEquals(Optional.of("Author, 1900"), taxon.getAuthorship());
 		assertEquals(Optional.of("ノコギリクワガタ"), taxon.getJapaneseName());
-		assertEquals(Optional.of(ID1), taxon.getParentTaxonId());
+		assertEquals(Optional.of(TAXON_ID_2), taxon.getParentTaxonId());
 	}
 
 	// 任意属性がすべてnullでも分類群を生成できることを検証
 	@Test
 	void acceptsMissingOptionalAttributes() {
-		Taxon taxon = createMinimalTaxon(ID0);
+		Taxon taxon = createMinimalTaxon(TAXON_ID_1);
 
-		assertEquals(ID0, taxon.getId());
+		assertEquals(TAXON_ID_1, taxon.getId());
 		assertEquals(TaxonomicRank.SPECIES, taxon.getRank());
 		assertEquals("Prosopocoilus inclinatus", taxon.getScientificName().value());
 
@@ -66,12 +66,12 @@ public class TaxonTest {
 		assertThrows(
 			IllegalArgumentException.class,
 			() -> new Taxon(
-				ID0,
+				TAXON_ID_1,
 				null,
 				new ScientificName("Prosopocoilus inclinatus"),
 				"Author, 1900",
 				"ノコギリクワガタ",
-				ID1
+				TAXON_ID_2
 			)
 		);
 	}
@@ -82,12 +82,12 @@ public class TaxonTest {
 		assertThrows(
 			IllegalArgumentException.class,
 			() -> new Taxon(
-				ID0,
+				TAXON_ID_1,
 				TaxonomicRank.SPECIES,
 				null,
 				"Author, 1900",
 				"ノコギリクワガタ",
-				ID1
+				TAXON_ID_2
 			)
 		);
 	}
@@ -98,12 +98,12 @@ public class TaxonTest {
 		assertThrows(
 			IllegalArgumentException.class,
 			() -> new Taxon(
-				ID0,
+				TAXON_ID_1,
 				TaxonomicRank.SPECIES,
 				new ScientificName("Prosopocoilus inclinatus"),
 				"",
 				"ノコギリクワガタ",
-				ID1
+				TAXON_ID_2
 			)
 		);
 	}
@@ -114,12 +114,12 @@ public class TaxonTest {
 		assertThrows(
 			IllegalArgumentException.class,
 			() -> new Taxon(
-				ID0,
+				TAXON_ID_1,
 				TaxonomicRank.SPECIES,
 				new ScientificName("Prosopocoilus inclinatus"),
 				"    ",
 				"ノコギリクワガタ",
-				ID1
+				TAXON_ID_2
 			)
 		);
 	}
@@ -130,12 +130,12 @@ public class TaxonTest {
 		assertThrows(
 			IllegalArgumentException.class,
 			() -> new Taxon(
-				ID0,
+				TAXON_ID_1,
 				TaxonomicRank.SPECIES,
 				new ScientificName("Prosopocoilus inclinatus"),
 				"Author, 1900",
 				"",
-				ID1
+				TAXON_ID_2
 			)
 		);
 	}
@@ -146,12 +146,12 @@ public class TaxonTest {
 		assertThrows(
 			IllegalArgumentException.class,
 			() -> new Taxon(
-				ID0,
+				TAXON_ID_1,
 				TaxonomicRank.SPECIES,
 				new ScientificName("Prosopocoilus inclinatus"),
 				"Author, 1900",
 				"    ",
-				ID1
+				TAXON_ID_2
 			)
 		);
 	}
@@ -162,12 +162,12 @@ public class TaxonTest {
 		assertThrows(
 			IllegalArgumentException.class,
 			() -> new Taxon(
-				ID0,
+				TAXON_ID_1,
 				TaxonomicRank.SPECIES,
 				new ScientificName("Prosopocoilus inclinatus"),
 				"Author, 1900",
 				null,
-				new TaxonId(ID0.value())
+				new TaxonId(TAXON_ID_1.value())
 			)
 		);
 	}
@@ -175,21 +175,18 @@ public class TaxonTest {
 	// 属性が異なっていても分類群IDが同じなら等しいことを検証
 	@Test
 	void sameIdWithDifferentInformationIsEqual() {
-		Taxon taxon 	 = createCompleteTaxon(ID0);
-		Taxon otherTaxon = createMinimalTaxon(new TaxonId(ID0.value()));
+		Taxon taxon 	 = createCompleteTaxon(TAXON_ID_1);
+		Taxon otherTaxon = createMinimalTaxon(new TaxonId(TAXON_ID_1.value()));
 
 		assertEquals(taxon, otherTaxon);
-		assertEquals(
-			taxon.hashCode(),
-			otherTaxon.hashCode()
-		);
+		assertEquals(taxon.hashCode(), otherTaxon.hashCode());
 	}
 
 	// 属性が同じでも分類群IDが異なれば等しくないことを検証
 	@Test
 	void differentIdsWithSameInformationAreNotEqual() {
-		Taxon taxon 	 = createCompleteTaxon(ID0);
-		Taxon otherTaxon = createCompleteTaxon(ID2);
+		Taxon taxon 	 = createCompleteTaxon(TAXON_ID_1);
+		Taxon otherTaxon = createCompleteTaxon(TAXON_ID_3);
 
 		assertNotEquals(taxon, otherTaxon);
 	}
@@ -197,7 +194,7 @@ public class TaxonTest {
 	// 同一インスタンスとの比較で等しいことを検証
 	@Test
 	void isEqualToItself() {
-		Taxon taxon 	 = createCompleteTaxon(ID0);
+		Taxon taxon = createCompleteTaxon(TAXON_ID_1);
 
 		assertTrue(taxon.equals(taxon));
 	}
@@ -205,8 +202,8 @@ public class TaxonTest {
 	// 異なる型のオブジェクトと等しくないことを検証
 	@Test
 	void isNotEqualToDifferentType() {
-		Taxon taxon 	 = createCompleteTaxon(ID0);
-		Object other = ID0;
+		Taxon  taxon = createCompleteTaxon(TAXON_ID_1);
+		Object other = TAXON_ID_1;
 
 		assertFalse(taxon.equals(other));
 	}
@@ -214,7 +211,7 @@ public class TaxonTest {
 	// nullと等しくないことを検証
 	@Test
 	void isNotEqualToNull() {
-		Taxon taxon 	 = createCompleteTaxon(ID0);
+		Taxon taxon = createCompleteTaxon(TAXON_ID_1);
 
 		assertFalse(taxon.equals(null));
 	}
@@ -229,7 +226,7 @@ public class TaxonTest {
 			new ScientificName("Prosopocoilus inclinatus"),
 			"Author, 1900",
 			"ノコギリクワガタ",
-			ID1
+			TAXON_ID_2
 		);
 	}
 

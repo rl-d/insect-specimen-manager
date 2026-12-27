@@ -12,10 +12,7 @@ class SpecimenIdTest {
 	void acceptsValidValue() {
 		SpecimenId id = new SpecimenId("INS-000001");
 
-		assertEquals(
-			"INS-000001",
-			id.value()
-		);
+		assertEquals("INS-000001", id.value());
 	}
 
 	// 同じ値を持つ標本IDが等しいことを検証

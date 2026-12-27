@@ -1,5 +1,7 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.*;
+
 import java.util.Optional;
 
 /**
@@ -22,7 +24,7 @@ public final class Taxon {
 	/** 分類群の和名 */
 	private final String 		 japaneseName;
 
-	/** 親分類群のID */
+	/** 親分類群ID */
 	private final TaxonId		 parentTaxonId;
 
 	/**
@@ -47,23 +49,9 @@ public final class Taxon {
 		String			japaneseName,
 		TaxonId			parentTaxonId
 	) {
-		if (id == null) {
-			throw new IllegalArgumentException(
-				"分類群IDは必須です!"
-			);
-		}
-
-		if (rank == null) {
-			throw new IllegalArgumentException(
-				"分類階級は必須です!"
-			);
-		}
-
-		if (scientificName == null) {
-			throw new IllegalArgumentException(
-				"学名は必須です!"
-			);
-		}
+		validateRequired(id,			 "分類群ID");
+		validateRequired(rank,			 "分類階級");
+		validateRequired(scientificName, "学名");
 
 		validateOptionalText(authorship,   "学名の命名者および記載年");
 		validateOptionalText(japaneseName, "和名");

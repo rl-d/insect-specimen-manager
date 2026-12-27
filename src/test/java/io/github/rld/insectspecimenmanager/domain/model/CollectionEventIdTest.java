@@ -13,10 +13,7 @@ class CollectionEventIdTest {
 	// 有効なUUIDによって標本IDを生成できることを検証
 	@Test
 	void acceptsValidValue() {
-		UUID uuid = UUID.fromString(
-			"550e8400-e29b-41d4-a716-446655440000"
-		);
-
+		UUID uuid = UUID.fromString("550e8400-e29b-41d4-a716-446655440000");
 		CollectionEventId id = new CollectionEventId(uuid);
 
 		assertEquals(uuid, id.value());
@@ -27,14 +24,12 @@ class CollectionEventIdTest {
 	void sameValuesAreEqual() {
 
 		CollectionEventId id1 = new CollectionEventId(
-			UUID.fromString(
-				"550e8400-e29b-41d4-a716-446655440000"
-			));
+			UUID.fromString("550e8400-e29b-41d4-a716-446655440000")
+		);
 
 		CollectionEventId id2 = new CollectionEventId(
-			UUID.fromString(
-				"550e8400-e29b-41d4-a716-446655440000"
-			));
+			UUID.fromString("550e8400-e29b-41d4-a716-446655440000")
+		);
 
 		assertEquals(id1, id2);
 	}
@@ -43,14 +38,12 @@ class CollectionEventIdTest {
 	@Test
 	void differentValuesAreNotEqual() {
 		CollectionEventId id1 = new CollectionEventId(
-			UUID.fromString(
-				"550e8400-e29b-41d4-a716-446655440000"
-			));
+			UUID.fromString("550e8400-e29b-41d4-a716-446655440000")
+		);
 
 		CollectionEventId id2 = new CollectionEventId(
-			UUID.fromString(
-				"550e8400-e29b-41d4-a716-446655440001"
-			));
+			UUID.fromString("550e8400-e29b-41d4-a716-446655440001")
+		);
 
 		assertNotEquals(id1, id2);
 	}

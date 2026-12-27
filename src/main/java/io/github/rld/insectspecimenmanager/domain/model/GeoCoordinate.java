@@ -22,9 +22,9 @@ public record GeoCoordinate(
 	 */
 	public GeoCoordinate {
 		if (
-			!Double.isFinite(latitude)
-			|| latitude < -90.0
-			|| latitude > 90.0
+			!Double.isFinite(latitude) ||
+			latitude < -90.0 ||
+			latitude > 90.0
 		) {
 			throw new IllegalArgumentException(
 				"緯度は-90から90の範囲で指定してください!"
@@ -32,9 +32,9 @@ public record GeoCoordinate(
 		}
 
 		if (
-			!Double.isFinite(longitude)
-			|| longitude < -180.0
-			|| longitude > 180.0
+			!Double.isFinite(longitude) ||
+			longitude < -180.0 ||
+			longitude > 180.0
 		) {
 			throw new IllegalArgumentException(
 				"経度は-180から180の範囲で指定してください!"

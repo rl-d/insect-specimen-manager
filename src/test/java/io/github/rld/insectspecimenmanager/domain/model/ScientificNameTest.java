@@ -12,10 +12,7 @@ class ScientificNameTest {
 	void acceptsValidScientificName() {
 		ScientificName scientificName = new ScientificName("Lucanidae");
 
-		assertEquals(
-			scientificName.value(),
-			"Lucanidae"
-		);
+		assertEquals(scientificName.value(), "Lucanidae");
 	}
 
 	// 学名内部の空白が保持されることを検証
@@ -23,10 +20,7 @@ class ScientificNameTest {
 	void preservesInternalWhitespace() {
 		ScientificName scientificName = new ScientificName("Prosopocoilus inclinatus");
 
-		assertEquals(
-			"Prosopocoilus inclinatus",
-			scientificName.value()
-		);
+		assertEquals("Prosopocoilus inclinatus", scientificName.value());
 	}
 
 	// 学名前後の空白が除去されることを検証
@@ -34,10 +28,7 @@ class ScientificNameTest {
 	void stripsSurroundingWhitespace() {
 		ScientificName scientificName = new ScientificName("  Lucanidae  ");
 
-		assertEquals(
-			"Lucanidae",
-			scientificName.value()
-		);
+		assertEquals("Lucanidae", scientificName.value());
 	}
 
 	// nullが拒否されることを検証
@@ -70,41 +61,28 @@ class ScientificNameTest {
 	// 同じ学名の同値性とハッシュ値の整合性を検証
 	@Test
 	void sameValuesAreEqual() {
-		ScientificName scientificName1 = new ScientificName("Lucanidae");
-		ScientificName scientificName2 = new ScientificName("Lucanidae");
+		ScientificName scientificName	   = new ScientificName("Lucanidae");
+		ScientificName otherScientificName = new ScientificName("Lucanidae");
 
-		assertEquals(
-			scientificName1,
-			scientificName2
-		);
-
-		assertEquals(
-			scientificName1.hashCode(),
-			scientificName2.hashCode()
-		);
+		assertEquals(scientificName, otherScientificName);
+		assertEquals(scientificName.hashCode(), otherScientificName.hashCode());
 	}
 
 	// 異なる学名が等しくないことを検証
 	@Test
 	void differentValuesAreNotEqual() {
-		ScientificName scientificName1 = new ScientificName("Lucanidae");
-		ScientificName scientificName2 = new ScientificName("Prosopocoilus inclinatus");
+		ScientificName scientificName	   = new ScientificName("Lucanidae");
+		ScientificName otherScientificName = new ScientificName("Prosopocoilus inclinatus");
 
-		assertNotEquals(
-			scientificName1,
-			scientificName2
-		);
+		assertNotEquals(scientificName, otherScientificName);
 	}
 
 	// 正規化後の学名の同値性を検証
 	@Test
 	void normalizedValuesAreEqual() {
-		ScientificName scientificName1 = new ScientificName("Lucanidae");
-		ScientificName scientificName2 = new ScientificName(" Lucanidae ");
+		ScientificName scientificName	   = new ScientificName("Lucanidae");
+		ScientificName otherScientificName = new ScientificName(" Lucanidae ");
 
-		assertEquals(
-			scientificName1,
-			scientificName2
-		);
+		assertEquals(scientificName, otherScientificName);
 	}
 }

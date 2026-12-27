@@ -12,12 +12,12 @@ import static org.junit.jupiter.api.Assertions.*;
 // 採集イベントの生成条件と同一性を検証するクラス
 class CollectionEventTest {
 
-	private static final CollectionEventId ID =
+	private static final CollectionEventId COLLECTION_EVENT_ID =
 		new CollectionEventId(
 			UUID.fromString("00000000-0000-0000-0000-000000000001")
 		);
 
-	private static final CollectionEventId OTHER_ID =
+	private static final CollectionEventId OTHER_COLLECTION_EVENT_ID =
 		new CollectionEventId(
 			UUID.fromString("00000000-0000-0000-0000-000000000002")
 		);
@@ -25,60 +25,32 @@ class CollectionEventTest {
 	// すべての採集情報を指定して採集イベントを生成できることを検証
 	@Test
 	void acceptsCompleteCollectionEvent() {
-		CollectionEvent event = createCompleteEvent(ID);
+		CollectionEvent event = createCompleteEvent(COLLECTION_EVENT_ID);
 
-		assertEquals(ID, event.getId());
+		assertEquals(COLLECTION_EVENT_ID, event.getId());
 		assertEquals(
-			Optional.of(
-				LocalDate.of(
-					2026,
-					6,
-					20)
-				),
+			Optional.of(LocalDate.of(2026, 6, 20)),
 			event.getCollectionDate()
 		);
 
-		assertEquals(
-			Optional.of("東京都八王子市高尾"),
-			event.getLocality()
-		);
-
-		assertEquals(
-			Optional.of("高尾山6号路"),
-			event.getLocalityDetail()
-		);
-
-		assertEquals(
-			Optional.of("Test Collector"),
-			event.getCollector()
-		);
-
-		assertEquals(
-			Optional.of(
-				new GeoCoordinate(
-					35.2,
-					139.25)
-				),
+		assertEquals(Optional.of("東京都八王子市高尾"), event.getLocality());
+		assertEquals(Optional.of("高尾山6号路"), 		  event.getLocalityDetail());
+		assertEquals(Optional.of("Test Collector"),	  event.getCollector());
+		assertEquals(Optional.of(
+			new GeoCoordinate(35.2, 139.25)),
 			event.getCoordinate()
 		);
 
-		assertEquals(
-			Optional.of(450.0),
-			event.getElevationMeters()
-		);
-
-		assertEquals(
-			Optional.of("見つけ採り"),
-			event.getCollectionMethod()
-		);
+		assertEquals(Optional.of(450.0), 		  event.getElevationMeters());
+		assertEquals(Optional.of("見つけ採り"), event.getCollectionMethod());
 	}
 
 	// 採集情報が不明でも採集イベントを生成できることを検証
 	@Test
 	void acceptsUnknownCollectionInformation() {
-		CollectionEvent event = createEmptyEvent(ID);
+		CollectionEvent event = createEmptyEvent(COLLECTION_EVENT_ID);
 
-		assertEquals(ID, event.getId());
+		assertEquals(COLLECTION_EVENT_ID, event.getId());
 		assertTrue(event.getCollectionDate().isEmpty());
 		assertTrue(event.getLocality().isEmpty());
 		assertTrue(event.getLocalityDetail().isEmpty());
@@ -105,7 +77,7 @@ class CollectionEventTest {
 			() -> assertThrows(
 				IllegalArgumentException.class,
 				() -> new CollectionEvent(
-					ID,
+					COLLECTION_EVENT_ID,
 					null,
 					value,
 					null,
@@ -119,7 +91,7 @@ class CollectionEventTest {
 			() -> assertThrows(
 				IllegalArgumentException.class,
 				() -> new CollectionEvent(
-					ID,
+					COLLECTION_EVENT_ID,
 					null,
 					null,
 					value,
@@ -133,7 +105,7 @@ class CollectionEventTest {
 			() -> assertThrows(
 				IllegalArgumentException.class,
 				() -> new CollectionEvent(
-					ID,
+					COLLECTION_EVENT_ID,
 					null,
 					null,
 					null,
@@ -147,7 +119,7 @@ class CollectionEventTest {
 			() -> assertThrows(
 				IllegalArgumentException.class,
 				() -> new CollectionEvent(
-					ID,
+					COLLECTION_EVENT_ID,
 					null,
 					null,
 					null,
@@ -165,7 +137,7 @@ class CollectionEventTest {
 	@ValueSource(doubles = {0.0, -10.0})
 	void acceptsZeroAndNegativeElevation(double elevation) {
 		CollectionEvent event = new CollectionEvent(
-			ID,
+			COLLECTION_EVENT_ID,
 			null,
 			null,
 			null,
@@ -175,10 +147,7 @@ class CollectionEventTest {
 			null
 		);
 
-		assertEquals(
-			Optional.of(elevation),
-			event.getElevationMeters()
-		);
+		assertEquals(Optional.of(elevation), event.getElevationMeters());
 	}
 
 	// 標高へのNaNおよび無限大の指定が拒否されることを検証
@@ -192,7 +161,7 @@ class CollectionEventTest {
 		assertThrows(
 			IllegalArgumentException.class,
 			() -> new CollectionEvent(
-				ID,
+				COLLECTION_EVENT_ID,
 				null,
 				null,
 				null,
@@ -207,21 +176,18 @@ class CollectionEventTest {
 	// 採集情報が異なっていても採集イベントIDが同じなら等しいことを検証
 	@Test
 	void sameIdWithDifferentInformationIsEqual() {
-		CollectionEvent first = createCompleteEvent(ID);
-		CollectionEvent second = createEmptyEvent(ID);
+		CollectionEvent first = createCompleteEvent(COLLECTION_EVENT_ID);
+		CollectionEvent second = createEmptyEvent(COLLECTION_EVENT_ID);
 
 		assertEquals(first, second);
-		assertEquals(
-			first.hashCode(),
-			second.hashCode()
-		);
+		assertEquals(first.hashCode(), second.hashCode());
 	}
 
 	// 採集情報が同じでも採集イベントIDが異なれば等しくないことを検証
 	@Test
 	void differentIdsWithSameInformationAreNotEqual() {
-		CollectionEvent first = createCompleteEvent(ID);
-		CollectionEvent second = createCompleteEvent(OTHER_ID);
+		CollectionEvent first = createCompleteEvent(COLLECTION_EVENT_ID);
+		CollectionEvent second = createCompleteEvent(OTHER_COLLECTION_EVENT_ID);
 
 		assertNotEquals(first, second);
 	}
@@ -229,7 +195,7 @@ class CollectionEventTest {
 	// 同一インスタンスとの比較で等しいことを検証
 	@Test
 	void isEqualToItself() {
-		CollectionEvent event = createEmptyEvent(ID);
+		CollectionEvent event = createEmptyEvent(COLLECTION_EVENT_ID);
 
 		assertTrue(event.equals(event));
 	}
@@ -237,8 +203,8 @@ class CollectionEventTest {
 	// 異なる型のオブジェクトと等しくないことを検証
 	@Test
 	void isNotEqualToDifferentType() {
-		CollectionEvent event = createEmptyEvent(ID);
-		Object other = ID;
+		CollectionEvent event = createEmptyEvent(COLLECTION_EVENT_ID);
+		Object other = COLLECTION_EVENT_ID;
 
 		assertFalse(event.equals(other));
 	}
@@ -246,7 +212,7 @@ class CollectionEventTest {
 	// 	nullと等しくないことを検証
 	@Test
 	void isNotEqualToNull() {
-		CollectionEvent event = createEmptyEvent(ID);
+		CollectionEvent event = createEmptyEvent(COLLECTION_EVENT_ID);
 
 		assertFalse(event.equals(null));
 	}

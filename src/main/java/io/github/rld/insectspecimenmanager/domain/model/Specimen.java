@@ -10,32 +10,24 @@ public final class Specimen {
 	/** 標本を一意に識別するID */
 	private final SpecimenId id;
 
-	/** 関連する採集イベントのID */
+	/** 関連する採集イベントID */
 	private final CollectionEventId collectionEventId;
 
 	/**
 	 * 標本IDと採集イベントIDを指定して標本を生成
 	 *
-	 * @param id				標本ID
-	 * @param collectionEventId	採集イベントID
+	 * @param  id				 標本ID
+	 * @param  collectionEventId 採集イベントID
 	 * @throws IllegalArgumentException
-	 * 							いずれかのIDがnullの場合
+	 * 							 いずれかのIDがnullの場合
 	 */
 	public Specimen(
 		SpecimenId id,
 		CollectionEventId collectionEventId
 	) {
-		if (id == null) {
-			throw new IllegalArgumentException(
-				"標本IDは必須です!"
-			);
-		}
+		DomainValidation.validateRequired(id, "標本ID");
+		DomainValidation.validateRequired(collectionEventId, "採集イベントID");
 
-		if (collectionEventId == null) {
-			throw new IllegalArgumentException(
-				"採集イベントIDは必須です!"
-			);
-		}
 		this.id = id;
 		this.collectionEventId = collectionEventId;
 	}

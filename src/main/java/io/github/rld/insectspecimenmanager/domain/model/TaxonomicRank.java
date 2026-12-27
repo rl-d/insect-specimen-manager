@@ -4,7 +4,6 @@ package io.github.rld.insectspecimenmanager.domain.model;
  * 分類階級を表す列挙型
  */
 public enum TaxonomicRank {
-
 	/** ドメイン	*/	DOMAIN,
 	/** 界			*/	KINGDOM,
 	/** 門			*/	PHYLUM,

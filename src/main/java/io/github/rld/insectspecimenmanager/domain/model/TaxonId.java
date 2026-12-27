@@ -4,8 +4,6 @@ import java.util.UUID;
 
 /**
  * 分類群を識別するための不変なIDを表すクラス
- *
- * @param value 分類群IDのUUID値
  */
 public record TaxonId(UUID value) {
 
@@ -17,10 +15,9 @@ public record TaxonId(UUID value) {
 	 * 				 値がnullの場合
 	 */
 	public TaxonId {
-		if (value == null) {
-			throw new IllegalArgumentException(
-				"分類群IDは必須です!"
-			);
-		}
+		DomainValidation.validateRequired(
+			value,
+			"分類群ID"
+		);
 	}
 }

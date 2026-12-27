@@ -1,5 +1,7 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.*;
+
 import java.util.UUID;
 
 /**
@@ -17,10 +19,6 @@ public record CollectionEventId(UUID value) {
 	 * 					値がnullの場合
 	 */
 	public CollectionEventId {
-		if (value == null) {
-			throw new IllegalArgumentException(
-				"採集イベントIDは必須です!"
-			);
-		}
+		validateRequired(value, "採集イベントID");
 	}
 }

@@ -34,7 +34,7 @@ class IdentificationIdTest {
 	// 同じUUIDを持つIDの同値性とハッシュ値の整合性を検証
 	@Test
 	void sameValuesAreEqual() {
-		IdentificationId id		  = new IdentificationId(UUID0);
+		IdentificationId id		 = new IdentificationId(UUID0);
 		IdentificationId otherId = new IdentificationId(UUID0);
 
 		assertEquals(id, otherId);
@@ -44,7 +44,7 @@ class IdentificationIdTest {
 	// 異なるUUIDを持つIDが等しくないことを検証
 	@Test
 	void differentValuesAreNotEqual() {
-		IdentificationId id		  = new IdentificationId(UUID0);
+		IdentificationId id		 = new IdentificationId(UUID0);
 		IdentificationId otherId = new IdentificationId(UUID1);
 
 		assertNotEquals(id, otherId);

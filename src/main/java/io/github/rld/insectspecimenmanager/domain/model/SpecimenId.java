@@ -15,7 +15,10 @@ public record SpecimenId(String value) {
 	 * 				 値がnull，空文字列，または空白のみの場合
 	 */
 	public SpecimenId {
-		if (value == null || value.isBlank()) {
+		if (
+			value == null ||
+			value.isBlank()
+		) {
 			throw new IllegalArgumentException(
 				"標本IDは必須です!"
 			);

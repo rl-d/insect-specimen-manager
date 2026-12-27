@@ -37,7 +37,7 @@ class TaxonIdTest {
 	// 同じ値を持つ分類群IDの同値性とハッシュ値を検証
 	@Test
 	void sameValuesAreEqual() {
-		TaxonId first = new TaxonId(UUID_VALUE);
+		TaxonId first  = new TaxonId(UUID_VALUE);
 		TaxonId second = new TaxonId(
 			UUID.fromString(UUID_VALUE.toString())
 		);
@@ -49,7 +49,7 @@ class TaxonIdTest {
 	// 異なる値を持つ分類群IDが等しくないことを検証
 	@Test
 	void differentValuesAreNotEqual() {
-		TaxonId first = new TaxonId(UUID_VALUE);
+		TaxonId first  = new TaxonId(UUID_VALUE);
 		TaxonId second = new TaxonId(OTHER_UUID_VALUE);
 
 		assertNotEquals(first, second);
