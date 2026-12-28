@@ -7,6 +7,7 @@ import java.util.UUID;
  */
 public record TaxonId(UUID value) {
 
+	//#region Constructors
 	/**
 	 * 分類群IDの値を検証して生成
 	 *
@@ -20,4 +21,5 @@ public record TaxonId(UUID value) {
 			"分類群ID"
 		);
 	}
+	//#endregion
 }

@@ -2,11 +2,10 @@ package io.github.rld.insectspecimenmanager.domain.model;
 
 /**
  * 昆虫標本を識別するための不変なIDを表すクラス
- *
- * @param value 標本IDの文字列値
  */
 public record SpecimenId(String value) {
 
+	//#region Constructors
 	/**
 	 * 標本IDの値を検証して生成
 	 *
@@ -24,4 +23,5 @@ public record SpecimenId(String value) {
 			);
 		}
 	}
+	//#endregion
 }

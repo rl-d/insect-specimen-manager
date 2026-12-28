@@ -8,12 +8,15 @@ import static org.junit.jupiter.api.Assertions.*;
 // 同定情報IDの生成条件および同値性を検証するクラス
 class IdentificationIdTest {
 
+	//#region Constants
 	private static final UUID UUID0
-		= UUID.fromString("00000000-0000-0000-0000-000000000000");
-
-	private static final UUID UUID1
 		= UUID.fromString("00000000-0000-0000-0000-000000000001");
 
+	private static final UUID UUID1
+		= UUID.fromString("00000000-0000-0000-0000-000000000002");
+	//#endregion
+
+	//#region Test Methods
 	// 有効なUUIDによって同定情報IDを生成できることを検証
 	@Test
 	void acceptsValidUuid() {
@@ -49,4 +52,5 @@ class IdentificationIdTest {
 
 		assertNotEquals(id, otherId);
 	}
+	//#endregion
 }

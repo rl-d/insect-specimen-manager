@@ -6,11 +6,10 @@ import java.util.UUID;
 
 /**
  * 採集イベントを識別するための不変なIDを表すクラス
- *
- * @param value 採集イベントIDのUUID値
  */
 public record CollectionEventId(UUID value) {
 
+	//#region Constructors
 	/**
 	 * 採集イベントIDの値を検証して生成
 	 *
@@ -21,4 +20,5 @@ public record CollectionEventId(UUID value) {
 	public CollectionEventId {
 		validateRequired(value, "採集イベントID");
 	}
+	//#endregion
 }

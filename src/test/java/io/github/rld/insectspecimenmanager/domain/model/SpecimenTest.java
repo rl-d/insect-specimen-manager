@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // 昆虫標本の生成条件と同一性を検証するクラス
 class SpecimenTest {
 
+	//#region Constants
 	private static final CollectionEventId COLLECTION_EVENT_ID =
 		new CollectionEventId(
 			UUID.fromString("00000000-0000-0000-0000-000000000001")
@@ -18,7 +19,9 @@ class SpecimenTest {
 		new CollectionEventId(
 			UUID.fromString("00000000-0000-0000-0000-000000000002")
 		);
+	//#endregion
 
+	//#region Test Methods
 	// 標本IDが有効な場合に標本を生成できることを検証
 	@Test
 	void acceptsValidIds() {
@@ -120,4 +123,5 @@ class SpecimenTest {
 
 		assertFalse(specimen.equals(null));
 	}
+	//#endregion
 }

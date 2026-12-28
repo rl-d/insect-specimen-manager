@@ -5,11 +5,14 @@ package io.github.rld.insectspecimenmanager.domain.model;
  */
 final class DomainValidation {
 
+	//#region Constructors
 	/**
 	 * インスタンスの生成を禁止
 	 */
 	private DomainValidation() {}
+	//#endregion
 
+	//#region Validation Methods
 	/**
 	 * 必須属性がnullでないことを検証
 	 *
@@ -31,12 +34,12 @@ final class DomainValidation {
 
 	/**
 	 * 任意の文字列が空文字列または空白のみでないことを検証
-	 *
-	 * @param  value 	 検証対象の文字列
-	 * @param  fieldName エラーメッセージに使用する属性名
-	 * @throws IllegalArgumentException
-	 * 					 値が空文字列または空白のみの場合
-	 */
+	*
+	* @param  value 	 検証対象の文字列
+	* @param  fieldName エラーメッセージに使用する属性名
+	* @throws IllegalArgumentException
+	* 					 値が空文字列または空白のみの場合
+	*/
 	static void validateOptionalText(
 		String value,
 		String fieldName
@@ -50,4 +53,5 @@ final class DomainValidation {
 			);
 		}
 	}
+	//#endregion
 }

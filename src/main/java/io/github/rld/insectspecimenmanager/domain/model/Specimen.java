@@ -2,17 +2,15 @@ package io.github.rld.insectspecimenmanager.domain.model;
 
 /**
  * 1個体の昆虫標本を表すクラス
- *
- * <p>標本の同一性は{@link SpecimenId}に基づいて判定
  */
 public final class Specimen {
 
-	/** 標本を一意に識別するID */
+	//#region Fields
 	private final SpecimenId id;
-
-	/** 関連する採集イベントID */
 	private final CollectionEventId collectionEventId;
+	//#endregion
 
+	//#region Constructors
 	/**
 	 * 標本IDと採集イベントIDを指定して標本を生成
 	 *
@@ -31,25 +29,14 @@ public final class Specimen {
 		this.id = id;
 		this.collectionEventId = collectionEventId;
 	}
+	//#endregion
 
-	/**
-	 * 標本IDを取得
-	 *
-	 * @return 標本ID
-	 */
-	public SpecimenId getId() {
-		return id;
-	}
+	//#region Getters
+	public SpecimenId 		 getId() 				{ return id; }
+	public CollectionEventId getCollectionEventId() { return collectionEventId; }
+	//#endregion
 
-	/**
-	 * 関連する採集イベントIDを取得
-	 *
-	 * @return 採集イベントID
-	 */
-	public CollectionEventId getCollectionEventId() {
-		return collectionEventId;
-	}
-
+	//#region Object Methods
 	/**
 	 * 標本IDに基づいて標本の同一性を判定
 	 *
@@ -78,4 +65,5 @@ public final class Specimen {
 	public int hashCode() {
 		return id.hashCode();
 	}
+	//#endregion
 }

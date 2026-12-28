@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // 地理座標の生成条件と同値性を検証するクラス
 class GeoCoordinateTest {
 
+	//#region Test Methods
 	// 境界値を含む有効な座標によって地理座標を生成できることを検証
 	@ParameterizedTest
 	@CsvSource({
@@ -87,4 +88,5 @@ class GeoCoordinateTest {
 			new GeoCoordinate(35.2, 139.35)
 		);
 	}
+	//#endregion
 }

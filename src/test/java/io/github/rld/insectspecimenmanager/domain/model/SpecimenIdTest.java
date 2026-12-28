@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class SpecimenIdTest {
 
+	//#region Test Methods
 	// 有効な値によって標本IDを生成できることを検証
 	@Test
 	void acceptsValidValue() {
@@ -59,4 +60,5 @@ class SpecimenIdTest {
 			() -> new SpecimenId("   ")
 		);
 	}
+	//#endregion
 }

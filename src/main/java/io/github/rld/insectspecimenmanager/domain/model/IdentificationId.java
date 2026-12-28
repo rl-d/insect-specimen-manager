@@ -4,11 +4,10 @@ import java.util.UUID;
 
 /**
  * 同定情報を一意に識別するIDを表すクラス
- *
- * @param value 同定情報IDのUUID値
  */
 public record IdentificationId(UUID value) {
 
+	//#region Constructors
 	/**
 	 * 同定情報IDの値を検証して生成
 	 *
@@ -17,9 +16,7 @@ public record IdentificationId(UUID value) {
 	 * 				 値がnullの場合
 	 */
 	public IdentificationId {
-		DomainValidation.validateRequired(
-			value,
-			"同定情報ID"
-		);
+		DomainValidation.validateRequired(value, "同定情報ID");
 	}
+	//#endregion
 }

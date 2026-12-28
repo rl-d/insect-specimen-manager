@@ -9,21 +9,24 @@ import static org.junit.jupiter.api.Assertions.*;
 // 分類群の生成条件, 親分類群の制約および同一性を検証するクラス
 public class TaxonTest {
 
+	//#region Constants
 	private static final TaxonId TAXON_ID_1 =
-		new TaxonId(
-			UUID.fromString("00000000-0000-0000-0000-000000000000")
-		);
-
-	private static final TaxonId TAXON_ID_2 =
 		new TaxonId(
 			UUID.fromString("00000000-0000-0000-0000-000000000001")
 		);
 
-	private static final TaxonId TAXON_ID_3 =
+	private static final TaxonId TAXON_ID_2 =
 		new TaxonId(
 			UUID.fromString("00000000-0000-0000-0000-000000000002")
 		);
 
+	private static final TaxonId TAXON_ID_3 =
+		new TaxonId(
+			UUID.fromString("00000000-0000-0000-0000-000000000003")
+		);
+	//#endregion
+
+	//#region Test Methods
 	// すべての属性を指定して分類群を生成できることを検証
 	@Test
 	void acceptsCompleteTaxon() {
@@ -40,9 +43,9 @@ public class TaxonTest {
 	// 任意属性がすべてnullでも分類群を生成できることを検証
 	@Test
 	void acceptsMissingOptionalAttributes() {
-		Taxon taxon = createMinimalTaxon(TAXON_ID_1);
+		Taxon taxon = createMinimalTaxon(TAXON_ID_2);
 
-		assertEquals(TAXON_ID_1, taxon.getId());
+		assertEquals(TAXON_ID_2, taxon.getId());
 		assertEquals(TaxonomicRank.SPECIES, taxon.getRank());
 		assertEquals("Prosopocoilus inclinatus", taxon.getScientificName().value());
 
@@ -215,7 +218,9 @@ public class TaxonTest {
 
 		assertFalse(taxon.equals(null));
 	}
+	//#endregion
 
+	//#region Helper Methods
 	// 全属性が設定された分類群を生成
 	private static Taxon createCompleteTaxon(
 		TaxonId id
@@ -243,4 +248,5 @@ public class TaxonTest {
 			null
 		);
 	}
+	//#endregion
 }

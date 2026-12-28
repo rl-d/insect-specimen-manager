@@ -2,11 +2,10 @@ package io.github.rld.insectspecimenmanager.domain.model;
 
 /**
  * 学名の値を表すクラス
- *
- * @param value 学名を表す文字列
  */
 public record ScientificName(String value) {
 
+	//#region Constructors
 	/**
 	 * 学名の値を検証して生成
 	 *
@@ -25,4 +24,5 @@ public record ScientificName(String value) {
 		}
 		value = value.strip();
 	}
+	//#endregion
 }

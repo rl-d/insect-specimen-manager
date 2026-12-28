@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // 学名の生成条件, 正規化および同値性を検証するクラス
 class ScientificNameTest {
 
+	//#region Test Methods
 	// 有効な学名を生成できることを検証
 	@Test
 	void acceptsValidScientificName() {
@@ -85,4 +86,5 @@ class ScientificNameTest {
 
 		assertEquals(scientificName, otherScientificName);
 	}
+	//#endregion
 }

@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // 採集イベントの生成条件と同一性を検証するクラス
 class CollectionEventTest {
 
+	//#region Constants
 	private static final CollectionEventId COLLECTION_EVENT_ID =
 		new CollectionEventId(
 			UUID.fromString("00000000-0000-0000-0000-000000000001")
@@ -21,7 +22,9 @@ class CollectionEventTest {
 		new CollectionEventId(
 			UUID.fromString("00000000-0000-0000-0000-000000000002")
 		);
+	//#endregion
 
+	//#region Test Methods
 	// すべての採集情報を指定して採集イベントを生成できることを検証
 	@Test
 	void acceptsCompleteCollectionEvent() {
@@ -216,7 +219,9 @@ class CollectionEventTest {
 
 		assertFalse(event.equals(null));
 	}
+	//#endregion
 
+	//#region Helper Methods
 	// テスト用のすべての採集情報を持つ採集イベントを生成
 	private static CollectionEvent createCompleteEvent(
 		CollectionEventId id
@@ -248,4 +253,5 @@ class CollectionEventTest {
 			null
 		);
 	}
+	//#endregion
 }

@@ -14,30 +14,18 @@ import java.util.Optional;
  */
 public class CollectionEvent {
 
-	/** 採集イベントを一意に識別するID */
+	//#region Fields
 	private final CollectionEventId id;
+	private final LocalDate			collectionDate;
+	private final String			locality;
+	private final String			localityDetail;
+	private final String			collector;
+	private final GeoCoordinate		coordinate;
+	private final Double			elevationMeters;
+	private final String			collectionMethod;
+	//#endregion
 
-	/** 採集日  */
-	private final LocalDate collectionDate;
-
-	/** 採集地 */
-	private final String locality;
-
-	/** 採集地詳細 */
-	private final String localityDetail;
-
-	/** 採集者 */
-	private final String collector;
-
-	/** 採集地点の地理座標 */
-	private final GeoCoordinate coordinate;
-
-	/** 採集地点の標高（メートル） */
-	private final Double elevationMeters;
-
-	/** 採集方法 */
-	private final String collectionMethod;
-
+	//#region Constructors
 	/**
 	 * 採集情報を検証して採集イベントを生成
 	 *
@@ -89,15 +77,10 @@ public class CollectionEvent {
 		this.elevationMeters	= elevationMeters;
 		this.collectionMethod	= collectionMethod;
 	}
+	//#endregion
 
-	/**
-	 * 採集イベントIDを取得
-	 *
-	 * @return 採集イベントID
-	 */
-	public CollectionEventId getId() {
-		return id;
-	}
+	//#region Getters
+	public CollectionEventId getId() { return id; }
 
 	/**
 	 * 採集日を取得
@@ -161,7 +144,9 @@ public class CollectionEvent {
 	public Optional<String> getCollectionMethod() {
 		return Optional.ofNullable(collectionMethod);
 	}
+	//#endregion
 
+	//#region Object Methods
 	/**
 	 * 採集イベントIDに基づいて同一性を判定
 	 *
@@ -190,4 +175,5 @@ public class CollectionEvent {
 	public int hashCode() {
 		return id.hashCode();
 	}
+	//#endregion
 }

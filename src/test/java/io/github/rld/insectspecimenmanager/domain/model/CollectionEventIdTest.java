@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // 採集イベントIDの生成条件と同値性を検証するクラス
 class CollectionEventIdTest {
 
+	//#region Test Methods
 	// 有効なUUIDによって標本IDを生成できることを検証
 	@Test
 	void acceptsValidValue() {
@@ -56,4 +57,5 @@ class CollectionEventIdTest {
 			() -> new CollectionEventId(null)
 		);
 	}
+	//#endregion
 }

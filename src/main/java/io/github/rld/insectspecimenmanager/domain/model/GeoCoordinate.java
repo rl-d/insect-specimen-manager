@@ -2,15 +2,13 @@ package io.github.rld.insectspecimenmanager.domain.model;
 
 /**
  * 地理座標を表す不変なクラス
- *
- * @param latitude  緯度（十進度，-90度以上90度以下）
- * @param longitude 経度（十進度，-180度以上180度以下）
  */
 public record GeoCoordinate(
 	double latitude,	// 緯度
 	double longitude	// 経度
 ) {
 
+	//#region Constructors
 	/**
 	 * 緯度と経度の有効範囲を検証して地理座標を生成
 	 *
@@ -41,4 +39,5 @@ public record GeoCoordinate(
 			);
 		}
 	}
+	//#endregion
 }

@@ -9,24 +9,16 @@ import java.util.Optional;
  */
 public final class Taxon {
 
-	/** 分類群を一意に識別するID */
+	//#region Fields
 	private final TaxonId 		 id;
-
-	/** 分類階級 */
 	private final TaxonomicRank	 rank;
-
-	/** 分類群の学名 */
 	private final ScientificName scientificName;
-
-	/** 学名の命名者および記載年 */
 	private final String		 authorship;
-
-	/** 分類群の和名 */
 	private final String 		 japaneseName;
-
-	/** 親分類群ID */
 	private final TaxonId		 parentTaxonId;
+	//#endregion
 
+	//#region Constructors
 	/**
 	 * 分類群の属性を検証して生成
 	 *
@@ -69,54 +61,12 @@ public final class Taxon {
 		this.japaneseName	= japaneseName;
 		this.parentTaxonId	= parentTaxonId;
 	}
+	//#endregion
 
-	/**
-	 * 任意の文字列属性が空文字列または空白のみでないことを検証
-	 *
-	 * @param value 検証対象の文字列
-	 * @param fieldName エラーメッセージに使用する属性名
-	 * @throws IllegalArgumentException 値が空文字列または空白のみの場合
-	 */
-	private static void validateOptionalText(
-		String value,
-		String fieldName
-	) {
-		if (
-			value != null &&
-			value.isBlank()
-		) {
-			throw new IllegalArgumentException(
-				fieldName + "は空にできません!"
-			);
-		}
-	}
-
-	/**
-	 * 分類群IDを取得
-	 *
-	 * @return 分類群ID
-	 */
-	public TaxonId getId() {
-		return id;
-	}
-
-	/**
-	 * 分類階級を取得
-	 *
-	 * @return 分類階級
-	 */
-	public TaxonomicRank getRank() {
-		return rank;
-	}
-
-	/**
-	 * 学名を取得
-	 *
-	 * @return 学名
-	 */
-	public ScientificName getScientificName() {
-		return scientificName;
-	}
+	//#region Getters
+	public TaxonId getId() { return id;	}
+	public TaxonomicRank getRank() { return rank; }
+	public ScientificName getScientificName() {	return scientificName; }
 
 	/**
 	 * 命名者および記載年を取得
@@ -144,7 +94,9 @@ public final class Taxon {
 	public Optional<TaxonId> getParentTaxonId() {
 		return Optional.ofNullable(parentTaxonId);
 	}
+	//#endregion
 
+	//#region Object Methods
 	/**
 	 * 分類群IDに基づいて分類群の同一性を判定
 	 *
@@ -173,4 +125,5 @@ public final class Taxon {
 	public int hashCode() {
 		return id.hashCode();
 	}
+	//#endregion
 }

@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // ドメインモデルの共通検証処理を検証するクラス
 class DomainValidationTest {
 
+	//#region Test Methods
 	// nullでない必須属性が許容されることを検証
 	@Test
 	void acceptsNonNullRequiredValue() {
@@ -83,4 +84,5 @@ class DomainValidationTest {
 
 		assertEquals("採集地は空にできません!", exception.getMessage());
 	}
+	//#endregion
 }
