@@ -8,32 +8,39 @@ public final class Specimen {
 	//#region Fields
 	private final SpecimenId id;
 	private final CollectionEventId collectionEventId;
+	private final Sex sex;
 	//#endregion
 
 	//#region Constructors
 	/**
-	 * 標本IDと採集イベントIDを指定して標本を生成
+	 * 標本ID, 採集イベントIDおよび性別を指定して標本を生成
 	 *
-	 * @param  id				 標本ID
-	 * @param  collectionEventId 採集イベントID
+	 * @param  id 	標本ID
+	 * @param  collectionEventId
+	 * 				採集イベントID
+	 * @param  sex	性別
 	 * @throws IllegalArgumentException
-	 * 							 いずれかのIDがnullの場合
+	 * 				いずれかの値がnullの場合
 	 */
 	public Specimen(
 		SpecimenId id,
-		CollectionEventId collectionEventId
+		CollectionEventId collectionEventId,
+		Sex sex
 	) {
 		DomainValidation.validateRequired(id, "標本ID");
 		DomainValidation.validateRequired(collectionEventId, "採集イベントID");
+		DomainValidation.validateRequired(sex, "性別");
 
 		this.id = id;
 		this.collectionEventId = collectionEventId;
+		this.sex = sex;
 	}
 	//#endregion
 
 	//#region Getters
-	public SpecimenId 		 getId() 				{ return id; }
+	public SpecimenId getId() { return id; }
 	public CollectionEventId getCollectionEventId() { return collectionEventId; }
+	public Sex getSex() { return sex; }
 	//#endregion
 
 	//#region Object Methods
