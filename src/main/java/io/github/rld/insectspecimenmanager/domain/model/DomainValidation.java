@@ -26,9 +26,7 @@ final class DomainValidation {
 		String fieldName
 	) {
 		if (value == null) {
-			throw new IllegalArgumentException(
-				fieldName + "は必須です!"
-			);
+			throw new IllegalArgumentException(fieldName + "は必須です!");
 		}
 	}
 
@@ -48,9 +46,7 @@ final class DomainValidation {
 			value != null &&
 			value.isBlank()
 		) {
-			throw new IllegalArgumentException(
-				fieldName + "は空にできません!"
-			);
+			throw new IllegalArgumentException(fieldName + "は空にできません!");
 		}
 	}
 	//#endregion

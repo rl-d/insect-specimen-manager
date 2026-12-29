@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // 採集イベントの生成条件と同一性を検証するクラス
 class CollectionEventTest {
 
-	//#region Constants
+	//#region Test Data
 	private static final CollectionEventId COLLECTION_EVENT_ID =
 		new CollectionEventId(
 			UUID.fromString("00000000-0000-0000-0000-000000000001")
@@ -61,6 +61,28 @@ class CollectionEventTest {
 		assertTrue(event.getCoordinate().isEmpty());
 		assertTrue(event.getElevationMeters().isEmpty());
 		assertTrue(event.getCollectionMethod().isEmpty());
+	}
+
+	// 文字列属性の前後の空白が除去されることを検証
+	@Test
+	void stripsSurroundingWhitespace() {
+		CollectionEvent event = new CollectionEvent(
+			new CollectionEventId(
+				UUID.fromString("00000000-0000-0000-0000-000000000001")
+			),
+			LocalDate.of(2026, 6, 20),
+			"  東京都八王子市高尾  ",
+			"  高尾山6号路  ",
+			"  テスト採集者  ",
+			null,
+			null,
+			"  掬い採り  "
+		);
+
+		assertEquals(Optional.of("東京都八王子市高尾"), event.getLocality());
+		assertEquals(Optional.of("高尾山6号路"), event.getLocalityDetail());
+		assertEquals(Optional.of("テスト採集者"), event.getCollector());
+		assertEquals(Optional.of("掬い採り"), event.getCollectionMethod());
 	}
 	//#endregion
 

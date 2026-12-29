@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // 分類群の生成条件, 親分類群の制約および同一性を検証するクラス
 public class TaxonTest {
 
-	//#region Constants
+	//#region Test Data
 	private static final TaxonId TAXON_ID_1 =
 		new TaxonId(
 			UUID.fromString("00000000-0000-0000-0000-000000000001")
@@ -52,6 +52,24 @@ public class TaxonTest {
 		assertTrue(taxon.getAuthorship().isEmpty());
 		assertTrue(taxon.getJapaneseName().isEmpty());
 		assertTrue(taxon.getParentTaxonId().isEmpty());
+	}
+
+	// 文字列属性の前後の空白が除去されることを検証
+	@Test
+	void stripsSurroundingWhitespace() {
+		Taxon taxon = new Taxon(
+			new TaxonId(
+				UUID.fromString("00000000-0000-0000-0000-000000000001")
+			),
+			TaxonomicRank.SPECIES,
+			new ScientificName("Prosopocoilus inclinatus"),
+			"  Author, 1900  ",
+			"  ノコギリクワガタ  ",
+			null
+		);
+
+		assertEquals(Optional.of("Author, 1900"), taxon.getAuthorship());
+		assertEquals(Optional.of("ノコギリクワガタ"), taxon.getJapaneseName());
 	}
 	//#endregion
 

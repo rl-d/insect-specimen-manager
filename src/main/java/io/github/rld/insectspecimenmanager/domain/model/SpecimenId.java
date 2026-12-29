@@ -1,5 +1,6 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
+import static io.github.rld.insectspecimenmanager.domain.model.DomainNormalization.normalizeText;
 /**
  * 昆虫標本を識別するための不変なIDを表すクラス
  */
@@ -22,6 +23,7 @@ public record SpecimenId(String value) {
 				"標本IDは必須です!"
 			);
 		}
+		value = normalizeText(value);
 	}
 	//#endregion
 }

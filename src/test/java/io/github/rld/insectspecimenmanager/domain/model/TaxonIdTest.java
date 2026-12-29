@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // 分類群IDの生成条件と同値性を検証するクラス
 class TaxonIdTest {
 
-	//#region Constants
+	//#region Test Data
 	// テスト用のUUID
 	private static final UUID UUID_VALUE =
 		UUID.fromString("00000000-0000-0000-0000-000000000001");

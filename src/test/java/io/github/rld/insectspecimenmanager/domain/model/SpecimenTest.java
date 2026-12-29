@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // 昆虫標本の生成条件と同一性を検証するクラス
 class SpecimenTest {
 
-	//#region Constants
+	//#region Test Data
 	private static final SpecimenId SPECIMEN_ID = new SpecimenId("INS-000001");
 	private static final SpecimenId OTHER_SPECIMEN_ID = new SpecimenId("INS-000002");
 	private static final CollectionEventId COLLECTION_EVENT_ID =
@@ -56,6 +56,23 @@ class SpecimenTest {
 		assertTrue(specimen.getNotes().isEmpty());
 	}
 
+	// 文字列属性の前後の空白が除去されることを検証
+	@Test
+	void stripsSurroundingWhitespace() {
+		Specimen specimen = new Specimen(
+			SPECIMEN_ID,
+			COLLECTION_EVENT_ID,
+			Sex.MALE,
+			SpecimenStatus.IN_COLLECTION,
+			PreparationStatus.COMPLETED,
+			PreparationMethod.DRY,
+			"  右触角欠損  ",
+			"  撮影に使用予定  "
+		);
+
+		assertEquals(Optional.of("右触角欠損"), specimen.getCondition());
+		assertEquals(Optional.of("撮影に使用予定"), specimen.getNotes());
+	}
 	//#endregion
 
 	//#region Negative Test Methods

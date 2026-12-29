@@ -1,5 +1,7 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
+import static io.github.rld.insectspecimenmanager.domain.model.DomainNormalization.normalizeText;
+
 /**
  * 学名の値を表すクラス
  */
@@ -22,7 +24,7 @@ public record ScientificName(String value) {
 				"学名は必須です!"
 			);
 		}
-		value = value.strip();
+		value = normalizeText(value);
 	}
 	//#endregion
 }

@@ -1,5 +1,6 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
+import static io.github.rld.insectspecimenmanager.domain.model.DomainNormalization.normalizeText;
 import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateOptionalText;
 import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateRequired;
 
@@ -58,8 +59,8 @@ public final class Taxon {
 		this.id = id;
 		this.rank = rank;
 		this.scientificName = scientificName;
-		this.authorship	= authorship;
-		this.japaneseName = japaneseName;
+		this.authorship	= normalizeText(authorship);
+		this.japaneseName = normalizeText(japaneseName);
 		this.parentTaxonId = parentTaxonId;
 	}
 	//#endregion

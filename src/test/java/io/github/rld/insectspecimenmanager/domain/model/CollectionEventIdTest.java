@@ -37,31 +37,29 @@ class CollectionEventIdTest {
 	@Test
 	void sameValuesAreEqual() {
 
-		CollectionEventId id1 = new CollectionEventId(
+		CollectionEventId id = new CollectionEventId(
 			UUID.fromString("550e8400-e29b-41d4-a716-446655440000")
 		);
 
-		CollectionEventId id2 = new CollectionEventId(
+		CollectionEventId otherId = new CollectionEventId(
 			UUID.fromString("550e8400-e29b-41d4-a716-446655440000")
 		);
 
-		assertEquals(id1, id2);
+		assertEquals(id, otherId);
 	}
 
 	// 異なる値を持つ採集イベントIDが等しくないことを検証
 	@Test
 	void differentValuesAreNotEqual() {
-		CollectionEventId id1 = new CollectionEventId(
+		CollectionEventId id = new CollectionEventId(
 			UUID.fromString("550e8400-e29b-41d4-a716-446655440000")
 		);
 
-		CollectionEventId id2 = new CollectionEventId(
+		CollectionEventId otherId = new CollectionEventId(
 			UUID.fromString("550e8400-e29b-41d4-a716-446655440001")
 		);
 
-		assertNotEquals(id1, id2);
+		assertNotEquals(id, otherId);
 	}
-	//#endregion
-
 	//#endregion
 }

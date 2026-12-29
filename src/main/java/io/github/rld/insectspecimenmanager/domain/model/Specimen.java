@@ -1,5 +1,6 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
+import static io.github.rld.insectspecimenmanager.domain.model.DomainNormalization.normalizeText;
 import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateOptionalText;
 import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateRequired;
 
@@ -64,8 +65,8 @@ public final class Specimen {
 		this.status = status;
 		this.preparationStatus = preparationStatus;
 		this.preparationMethod = preparationMethod;
-		this.condition = condition;
-		this.notes = notes;
+		this.condition = normalizeText(condition);
+		this.notes = normalizeText(notes);
 	}
 	//#endregion
 

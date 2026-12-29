@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // 同定情報の生成条件, 現在の同定状態および同一性を検証するクラス
 class IdentificationTest {
 
-	//#region Constants
+	//#region Test Data
 	private static final IdentificationId IDENTIFICATION_ID =
 		new IdentificationId(
 			UUID.fromString("00000000-0000-0000-0000-000000000001")
@@ -38,7 +38,7 @@ class IdentificationTest {
 		);
 	//#endregion
 
-	//#region Tests
+	//#region Positive Tests
 	// すべての属性を指定して同定情報を生成できることを検証
 	@Test
 	void acceptsCompleteIdentification() {
@@ -70,6 +70,27 @@ class IdentificationTest {
 		assertFalse(identification.isCurrent());
 	}
 
+	// 文字列属性の前後の空白が除去されることを検証
+	@Test
+	void stripsSurroundingWhitespace() {
+		Identification identification = new Identification(
+			IDENTIFICATION_ID,
+			SPECIMEN_ID,
+			TAXON_ID,
+			"  テスト同定者  ",
+			LocalDate.of(2026, 12, 28),
+			"  cf.  ",
+			"  形態に基づく同定  ",
+			true
+		);
+
+		assertEquals(Optional.of("テスト同定者"), identification.getIdentifiedBy());
+		assertEquals(Optional.of("cf."), identification.getQualifier());
+		assertEquals(Optional.of("形態に基づく同定"), identification.getNotes());
+	}
+	//#endregion
+
+	//#region Negative Methods
 	// 同定情報IDの欠損が拒否されることを検証
 	@Test
 	void rejectsNullId() {
@@ -222,7 +243,9 @@ class IdentificationTest {
 			)
 		);
 	}
+	//#endregion
 
+	//#region Equality Tests
 	// 属性が異なっていても同定情報IDが同じなら等しいことを検証
 	@Test
 	void sameIdWithDifferentInformationIsEqual() {

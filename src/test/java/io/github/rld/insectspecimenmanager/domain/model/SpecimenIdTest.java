@@ -32,11 +32,23 @@ class SpecimenIdTest {
 	// 同じ値を持つ標本IDが等しいことを検証
 	@Test
 	void sameValuesAreEqual() {
-		SpecimenId id1 = new SpecimenId("INS-000001");
-		SpecimenId id2 = new SpecimenId("INS-000001");
+		SpecimenId id = new SpecimenId("INS-000001");
+		SpecimenId otherId = new SpecimenId("INS-000001");
 
-		assertEquals(id1, id2);
+		assertEquals(id, otherId);
 	}
+
+	// 前後の空白を除去した標本IDの値および同値性を検証
+	@Test
+	void normalizedValuesAreEqual() {
+		SpecimenId id = new SpecimenId("INS-000001");
+		SpecimenId otherId = new SpecimenId("  INS-000001  ");
+
+		assertEquals("INS-000001", otherId.value());
+		assertEquals(id, otherId);
+		assertEquals(id.hashCode(), otherId.hashCode());
+	}
+
 	// 空文字列が拒否されることを検証
 	@Test
 	void rejectsEmptyValue() {
@@ -58,10 +70,10 @@ class SpecimenIdTest {
 	// 異なる値を持つ標本IDが等しくないことを検証
 	@Test
 	void differentValuesAreNotEqual() {
-		SpecimenId id1 = new SpecimenId("INS-000001");
-		SpecimenId id2 = new SpecimenId("INS-000002");
+		SpecimenId id = new SpecimenId("INS-000001");
+		SpecimenId otherId = new SpecimenId("INS-000002");
 
-		assertNotEquals(id1, id2);
+		assertNotEquals(id, otherId);
 	}
 	//#endregion
 }

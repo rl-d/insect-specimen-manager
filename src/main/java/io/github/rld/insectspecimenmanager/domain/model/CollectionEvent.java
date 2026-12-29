@@ -1,5 +1,6 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
+import static io.github.rld.insectspecimenmanager.domain.model.DomainNormalization.normalizeText;
 import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateOptionalText;
 import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateRequired;
 
@@ -17,48 +18,48 @@ public class CollectionEvent {
 
 	//#region Fields
 	private final CollectionEventId id;
-	private final LocalDate			collectionDate;
-	private final String			locality;
-	private final String			localityDetail;
-	private final String			collector;
-	private final GeoCoordinate		coordinate;
-	private final Double			elevationMeters;
-	private final String			collectionMethod;
+	private final LocalDate	collectionDate;
+	private final String locality;
+	private final String localityDetail;
+	private final String collector;
+	private final GeoCoordinate coordinate;
+	private final Double elevationMeters;
+	private final String collectionMethod;
 	//#endregion
 
 	//#region Constructors
 	/**
 	 * 採集情報を検証して採集イベントを生成
 	 *
-	 * @param id 				採集イベントID
-	 * @param collectionDate	採集日
-	 * @param locality			採集地の住所
-	 * @param localityDetail	採集地点の詳細情報
-	 * @param collector			採集者の氏名
-	 * @param coordinate		採集地点の地理座標
-	 * @param elevationMeters	採集地点の標高（m）
-	 * @param collectionMethod	昆虫の採集方法
+	 * @param id 採集イベントID
+	 * @param collectionDate 採集日
+	 * @param locality 採集地の住所
+	 * @param localityDetail 採集地点の詳細情報
+	 * @param collector 採集者の氏名
+	 * @param coordinate 採集地点の地理座標
+	 * @param elevationMeters 採集地点の標高（m）
+	 * @param collectionMethod 昆虫の採集方法
 	 * @throws IllegalArgumentException
-	 * 							IDがnullの場合，
-	 *							文字列属性が空文字列または空白のみの場合，
-	 *							標高が非数または無限大の場合
+	 * 			IDがnullの場合，
+	 *			文字列属性が空文字列または空白のみの場合，
+	 *			標高が非数または無限大の場合
 	 */
 	public CollectionEvent(
-		CollectionEventId	id,
-		LocalDate			collectionDate,
-		String				locality,
-		String				localityDetail,
-		String				collector,
-		GeoCoordinate		coordinate,
-		Double				elevationMeters,
-		String				collectionMethod
+		CollectionEventId id,
+		LocalDate collectionDate,
+		String locality,
+		String localityDetail,
+		String collector,
+		GeoCoordinate coordinate,
+		Double elevationMeters,
+		String collectionMethod
 	) {
 		validateRequired(id, "採集イベントID");
 
-		validateOptionalText(locality,			"採集地");
-		validateOptionalText(localityDetail,	"採集地詳細");
-		validateOptionalText(collector, 		"採集者");
-		validateOptionalText(collectionMethod,	"採集方法");
+		validateOptionalText(locality, "採集地");
+		validateOptionalText(localityDetail, "採集地詳細");
+		validateOptionalText(collector, "採集者");
+		validateOptionalText(collectionMethod, "採集方法");
 
 		if (
 			elevationMeters != null &&
@@ -69,14 +70,14 @@ public class CollectionEvent {
 			);
 		}
 
-		this.id 				= id;
-		this.collectionDate		= collectionDate;
-		this.locality 			= locality;
-		this.localityDetail 	= localityDetail;
-		this.collector 			= collector;
-		this.coordinate 		= coordinate;
-		this.elevationMeters	= elevationMeters;
-		this.collectionMethod	= collectionMethod;
+		this.id = id;
+		this.collectionDate	= collectionDate;
+		this.locality = normalizeText(locality);
+		this.localityDetail = normalizeText(localityDetail);
+		this.collector = normalizeText(collector);
+		this.coordinate = coordinate;
+		this.elevationMeters = elevationMeters;
+		this.collectionMethod = normalizeText(collectionMethod);
 	}
 	//#endregion
 
