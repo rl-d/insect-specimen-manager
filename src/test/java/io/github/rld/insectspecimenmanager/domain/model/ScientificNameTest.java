@@ -31,7 +31,9 @@ class ScientificNameTest {
 
 		assertEquals("Lucanidae", scientificName.value());
 	}
+	//#endregion
 
+	//#region Negative Methods
 	// nullが拒否されることを検証
 	@Test
 	void rejectsNull() {
@@ -58,7 +60,9 @@ class ScientificNameTest {
 			() -> new ScientificName("   ")
 		);
 	}
+	//#endregion
 
+	//#region Equality Methods
 	// 同じ学名の同値性とハッシュ値の整合性を検証
 	@Test
 	void sameValuesAreEqual() {

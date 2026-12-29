@@ -16,7 +16,7 @@ class IdentificationIdTest {
 		= UUID.fromString("00000000-0000-0000-0000-000000000002");
 	//#endregion
 
-	//#region Test Methods
+	//#region Positive Test Methods
 	// 有効なUUIDによって同定情報IDを生成できることを検証
 	@Test
 	void acceptsValidUuid() {
@@ -24,7 +24,9 @@ class IdentificationIdTest {
 
 		assertEquals(UUID0, id.value());
 	}
+	//#endregion
 
+	//#region Negative Test Methods
 	// nullが拒否されることを検証
 	@Test
 	void rejectsNull() {
@@ -33,7 +35,9 @@ class IdentificationIdTest {
 			() -> new IdentificationId(null)
 		);
 	}
+	//#endregion
 
+	//#region Eqaulity Methods
 	// 同じUUIDを持つIDの同値性とハッシュ値の整合性を検証
 	@Test
 	void sameValuesAreEqual() {

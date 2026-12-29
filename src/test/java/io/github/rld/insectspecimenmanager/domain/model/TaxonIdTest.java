@@ -19,7 +19,7 @@ class TaxonIdTest {
 		UUID.fromString("00000000-0000-0000-0000-000000000002");
 	//#endregion
 
-	//#region Test Methods
+	//#region Positive Test Methods
 	// 有効なUUIDによって分類群IDを生成できることを検証
 	@Test
 	void acceptsValidUuid() {
@@ -27,7 +27,9 @@ class TaxonIdTest {
 
 		assertEquals(UUID_VALUE, id.value());
 	}
+	//#endregion
 
+	//#region Negative Test Methods
 	// nullが拒否されることを検証
 	@Test
 	void rejectsNull() {
@@ -36,7 +38,9 @@ class TaxonIdTest {
 			() -> new TaxonId(null)
 		);
 	}
+	//#endregion
 
+	//#region Equality Test Methods
 	// 同じ値を持つ分類群IDの同値性とハッシュ値を検証
 	@Test
 	void sameValuesAreEqual() {

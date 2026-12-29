@@ -1,6 +1,7 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
-import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.*;
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateOptionalText;
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateRequired;
 
 import java.util.Optional;
 
@@ -22,30 +23,30 @@ public final class Taxon {
 	/**
 	 * 分類群の属性を検証して生成
 	 *
-	 * @param  id			  分類群ID
-	 * @param  rank			  分類階級
+	 * @param  id 分類群ID
+	 * @param  rank 分類階級
 	 * @param  scientificName 学名
-	 * @param  authorship	  命名者および記載年
-	 * @param  japaneseName	  和名
-	 * @param  parentTaxonId  親分類群ID
+	 * @param  authorship 命名者および記載年
+	 * @param  japaneseName 和名
+	 * @param  parentTaxonId 親分類群ID
 	 * @throws IllegalArgumentException
-	 *						  必須属性がnullの場合,
-	 *						  文字列属性が空文字列または空白のみの場合,
-	 *						  自身を親分類群として指定した場合
+	 *			必須属性がnullの場合,
+	 *			文字列属性が空文字列または空白のみの場合,
+	 *			自身を親分類群として指定した場合
 	 */
 	public Taxon(
-		TaxonId			id,
-		TaxonomicRank	rank,
-		ScientificName	scientificName,
-		String			authorship,
-		String			japaneseName,
-		TaxonId			parentTaxonId
+		TaxonId	id,
+		TaxonomicRank rank,
+		ScientificName scientificName,
+		String authorship,
+		String japaneseName,
+		TaxonId parentTaxonId
 	) {
-		validateRequired(id,			 "分類群ID");
-		validateRequired(rank,			 "分類階級");
+		validateRequired(id, "分類群ID");
+		validateRequired(rank, "分類階級");
 		validateRequired(scientificName, "学名");
 
-		validateOptionalText(authorship,   "学名の命名者および記載年");
+		validateOptionalText(authorship, "学名の命名者および記載年");
 		validateOptionalText(japaneseName, "和名");
 
 		if (id.equals(parentTaxonId)) {
@@ -54,12 +55,12 @@ public final class Taxon {
 			);
 		}
 
-		this.id				= id;
-		this.rank			= rank;
+		this.id = id;
+		this.rank = rank;
 		this.scientificName = scientificName;
-		this.authorship		= authorship;
-		this.japaneseName	= japaneseName;
-		this.parentTaxonId	= parentTaxonId;
+		this.authorship	= authorship;
+		this.japaneseName = japaneseName;
+		this.parentTaxonId = parentTaxonId;
 	}
 	//#endregion
 

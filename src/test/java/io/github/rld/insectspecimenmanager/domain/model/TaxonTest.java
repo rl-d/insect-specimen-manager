@@ -26,7 +26,7 @@ public class TaxonTest {
 		);
 	//#endregion
 
-	//#region Test Methods
+	//#region Positive Test Methods
 	// すべての属性を指定して分類群を生成できることを検証
 	@Test
 	void acceptsCompleteTaxon() {
@@ -53,7 +53,9 @@ public class TaxonTest {
 		assertTrue(taxon.getJapaneseName().isEmpty());
 		assertTrue(taxon.getParentTaxonId().isEmpty());
 	}
+	//#endregion
 
+	//#region Negative Methods
 	// 分類群IDの欠損が拒否されることを検証
 	@Test
 	void rejectsNullId() {
@@ -174,7 +176,9 @@ public class TaxonTest {
 			)
 		);
 	}
+	//#endregion
 
+	//#region Equality Methods
 	// 属性が異なっていても分類群IDが同じなら等しいことを検証
 	@Test
 	void sameIdWithDifferentInformationIsEqual() {

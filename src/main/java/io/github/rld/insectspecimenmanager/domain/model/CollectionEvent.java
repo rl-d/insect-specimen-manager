@@ -1,6 +1,7 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
-import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.*;
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateOptionalText;
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateRequired;
 
 import java.time.LocalDate;
 import java.util.Optional;

@@ -271,6 +271,7 @@ class IdentificationTest {
 	//#endregion
 
 	//#region Helper Method
+	// 全属性が設定された同定情報を生成
 	private static Identification createCompleteIdentification(
 		IdentificationId id
 	) {
@@ -286,6 +287,7 @@ class IdentificationTest {
 		);
 	}
 
+	// 必須属性のみが設定された同定情報を生成
 	private static Identification createMinimalIdentification(
 		IdentificationId id
 	) {

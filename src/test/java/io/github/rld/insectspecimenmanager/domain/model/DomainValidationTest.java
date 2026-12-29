@@ -1,6 +1,7 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
-import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.*;
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateRequired;
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateOptionalText;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -8,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 // ドメインモデルの共通検証処理を検証するクラス
 class DomainValidationTest {
 
-	//#region Test Methods
+	//#region Positive Test Methods
 	// nullでない必須属性が許容されることを検証
 	@Test
 	void acceptsNonNullRequiredValue() {
@@ -16,7 +17,9 @@ class DomainValidationTest {
 			() -> validateRequired(new Object(), "標本ID")
 		);
 	}
+	//#endregion
 
+	//#region Negative Test Methods
 	// 必須属性へのnullの指定が拒否されることを検証
 	@Test
 	void rejectsNullRequiredValue() {

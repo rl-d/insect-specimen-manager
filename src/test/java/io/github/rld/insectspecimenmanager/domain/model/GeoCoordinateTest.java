@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 // 地理座標の生成条件と同値性を検証するクラス
 class GeoCoordinateTest {
 
-	//#region Test Methods
+	//#region Positive Test Methods
 	// 境界値を含む有効な座標によって地理座標を生成できることを検証
 	@ParameterizedTest
 	@CsvSource({
@@ -30,7 +30,9 @@ class GeoCoordinateTest {
 		assertEquals(latitude, coordinate.latitude());
 		assertEquals(longitude, coordinate.longitude());
 	}
+	//#endregion
 
+	//#region Negative Test Methods
 	// 無効な緯度が拒否されることを検証
 	@ParameterizedTest
 	@ValueSource(doubles = {
@@ -62,7 +64,9 @@ class GeoCoordinateTest {
 			() -> new GeoCoordinate(0.0, longitude)
 		);
 	}
+	//#endregion
 
+	//#region Equality Methods
 	// 同じ緯度と経度を持つ地理座標が等しいことを検証
 	@Test
 	void sameValuesAreEqual() {

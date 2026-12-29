@@ -1,5 +1,7 @@
 package io.github.rld.insectspecimenmanager.domain.model;
 
+import static io.github.rld.insectspecimenmanager.domain.model.DomainValidation.validateRequired;
+
 import java.util.UUID;
 
 /**
@@ -16,7 +18,7 @@ public record IdentificationId(UUID value) {
 	 * 				 値がnullの場合
 	 */
 	public IdentificationId {
-		DomainValidation.validateRequired(value, "同定情報ID");
+		validateRequired(value, "同定情報ID");
 	}
 	//#endregion
 }

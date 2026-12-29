@@ -24,7 +24,7 @@ class CollectionEventTest {
 		);
 	//#endregion
 
-	//#region Test Methods
+	//#region Positive Test Methods
 	// すべての採集情報を指定して採集イベントを生成できることを検証
 	@Test
 	void acceptsCompleteCollectionEvent() {
@@ -62,7 +62,9 @@ class CollectionEventTest {
 		assertTrue(event.getElevationMeters().isEmpty());
 		assertTrue(event.getCollectionMethod().isEmpty());
 	}
+	//#endregion
 
+	//#region Negative Test Methods
 	// 採集イベントIDの欠損が拒否されることを検証
 	@Test
 	void rejectsNullId() {
@@ -175,7 +177,9 @@ class CollectionEventTest {
 			)
 		);
 	}
+	//#endregion
 
+	//#region Equality Test Methods
 	// 採集情報が異なっていても採集イベントIDが同じなら等しいことを検証
 	@Test
 	void sameIdWithDifferentInformationIsEqual() {

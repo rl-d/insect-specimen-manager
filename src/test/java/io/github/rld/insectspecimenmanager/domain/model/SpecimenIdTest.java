@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class SpecimenIdTest {
 
-	//#region Test Methods
+	//#region Positive Test Methods
 	// 有効な値によって標本IDを生成できることを検証
 	@Test
 	void acceptsValidValue() {
@@ -15,25 +15,9 @@ class SpecimenIdTest {
 
 		assertEquals("INS-000001", id.value());
 	}
+	//#endregion
 
-	// 同じ値を持つ標本IDが等しいことを検証
-	@Test
-	void sameValuesAreEqual() {
-		SpecimenId id1 = new SpecimenId("INS-000001");
-		SpecimenId id2 = new SpecimenId("INS-000001");
-
-		assertEquals(id1, id2);
-	}
-
-	// 異なる値を持つ標本IDが等しくないことを検証
-	@Test
-	void differentValuesAreNotEqual() {
-		SpecimenId id1 = new SpecimenId("INS-000001");
-		SpecimenId id2 = new SpecimenId("INS-000002");
-
-		assertNotEquals(id1, id2);
-	}
-
+	//#region Negative Test Methods
 	// nullが拒否されることを検証
 	@Test
 	void rejectsNull() {
@@ -42,7 +26,17 @@ class SpecimenIdTest {
 			() -> new SpecimenId(null)
 		);
 	}
+	//#endregion
 
+	//#region Equality Test Methods
+	// 同じ値を持つ標本IDが等しいことを検証
+	@Test
+	void sameValuesAreEqual() {
+		SpecimenId id1 = new SpecimenId("INS-000001");
+		SpecimenId id2 = new SpecimenId("INS-000001");
+
+		assertEquals(id1, id2);
+	}
 	// 空文字列が拒否されることを検証
 	@Test
 	void rejectsEmptyValue() {
@@ -59,6 +53,15 @@ class SpecimenIdTest {
 			IllegalArgumentException.class,
 			() -> new SpecimenId("   ")
 		);
+	}
+
+	// 異なる値を持つ標本IDが等しくないことを検証
+	@Test
+	void differentValuesAreNotEqual() {
+		SpecimenId id1 = new SpecimenId("INS-000001");
+		SpecimenId id2 = new SpecimenId("INS-000002");
+
+		assertNotEquals(id1, id2);
 	}
 	//#endregion
 }
