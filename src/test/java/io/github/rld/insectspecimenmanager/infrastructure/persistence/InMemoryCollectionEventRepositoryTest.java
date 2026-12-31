@@ -25,6 +25,18 @@ class InMemoryCollectionEventRepositoryTest {
 		new CollectionEventId(
 			UUID.fromString("00000000-0000-0000-0000-000000000002")
 		);
+
+	private static final CollectionEvent COLLECTION_EVENT =
+		createCollectionEvent(
+			COLLECTION_EVENT_ID,
+			"東京都八王子市高尾"
+		);
+
+	private static final CollectionEvent OTHER_COLLECTION_EVENT =
+		createCollectionEvent(
+			OTHER_COLLECTION_EVENT_ID,
+			"東京都八王子市裏高尾町"
+		);
 	//#endregion
 
 	//#region Fields
@@ -43,21 +55,16 @@ class InMemoryCollectionEventRepositoryTest {
 	// 保存した採集イベントをIDに基づいて取得できることを検証
 	@Test
 	void savesAndFindsCollectionEvent() {
-		CollectionEvent event =
-			createCollectionEvent(COLLECTION_EVENT_ID, "東京都八王子市高尾");
-		repository.save(event);
-
+		repository.save(COLLECTION_EVENT);
 		CollectionEventId searchId = new CollectionEventId(COLLECTION_EVENT_ID.value());
 
-		assertEquals(Optional.of(event), repository.findById(searchId));
+		assertEquals(Optional.of(COLLECTION_EVENT), repository.findById(searchId));
 	}
 
 	// 存在しない採集イベントの検索結果が空であることを検証
 	@Test
 	void returnsEmptyWhenNotFound() {
-		CollectionEvent event
-			= createCollectionEvent(COLLECTION_EVENT_ID, "東京都八王子市高尾");
-		repository.save(event);
+		repository.save(COLLECTION_EVENT);
 
 		assertEquals(Optional.empty(), repository.findById(OTHER_COLLECTION_EVENT_ID));
 	}
@@ -65,27 +72,23 @@ class InMemoryCollectionEventRepositoryTest {
 	// 異なるIDを持つ複数の採集イベントを保存および取得できることを検証
 	@Test
 	void storesMultipleCollectionEvents() {
-		CollectionEvent event =
-			createCollectionEvent(COLLECTION_EVENT_ID, "東京都八王子市高尾");
-		repository.save(event);
+		repository.save(COLLECTION_EVENT);
+		repository.save(OTHER_COLLECTION_EVENT);
 
-		CollectionEvent otherEvent =
-			createCollectionEvent(OTHER_COLLECTION_EVENT_ID, "東京都八王子市裏高尾町");
-		repository.save(otherEvent);
-
-		assertEquals(Optional.of(event), repository.findById(COLLECTION_EVENT_ID));
-		assertEquals(Optional.of(otherEvent), repository.findById(OTHER_COLLECTION_EVENT_ID));
+		assertEquals(Optional.of(COLLECTION_EVENT), repository.findById(COLLECTION_EVENT_ID));
+		assertEquals(Optional.of(OTHER_COLLECTION_EVENT), repository.findById(OTHER_COLLECTION_EVENT_ID));
 	}
 
 	// 保存済みのIDを持つ採集イベントの情報が更新されることを検証
 	@Test
 	void updatesExistingCollectionEvent() {
-		CollectionEvent event =
-			createCollectionEvent(COLLECTION_EVENT_ID, "東京都八王子市高尾");
-		repository.save(event);
+		repository.save(COLLECTION_EVENT);
 
-		CollectionEvent updatedEvent =
-			createCollectionEvent(COLLECTION_EVENT_ID, "東京都八王子市裏高尾町");
+		CollectionEvent updatedEvent = createCollectionEvent(
+			new CollectionEventId(COLLECTION_EVENT_ID.value()),
+			"東京都八王子市裏高尾町"
+		);
+
 		repository.save(updatedEvent);
 
 		CollectionEvent retrievedEvent =
@@ -108,9 +111,7 @@ class InMemoryCollectionEventRepositoryTest {
 	// nullの採集イベントIDによる検索が拒否されることを検証
 	@Test
 	void rejectsNullId() {
-		CollectionEvent event =
-			createCollectionEvent(COLLECTION_EVENT_ID, "東京都八王子市高尾");
-		repository.save(event);
+		repository.save(COLLECTION_EVENT);
 
 		assertThrows(IllegalArgumentException.class,
 			() -> repository.findById(null)

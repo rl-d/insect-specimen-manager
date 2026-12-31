@@ -25,6 +25,12 @@ class InMemorySpecimenRepositoryTest {
 		new CollectionEventId(
 			UUID.fromString("00000000-0000-0000-0000-000000000001")
 		);
+
+	private static final Specimen SPECIMEN =
+		createSpecimen(SPECIMEN_ID, Sex.MALE);
+
+	private static final Specimen OTHER_SPECIMEN =
+		createSpecimen(OTHER_SPECIMEN_ID, Sex.FEMALE);
 	//#endregion
 
 	//#region Fields
@@ -43,19 +49,16 @@ class InMemorySpecimenRepositoryTest {
 	// 保存した標本を標本IDに基づいて取得できることを検証
 	@Test
 	void savesAndFindsSpecimen() {
-		Specimen specimen = createSpecimen(SPECIMEN_ID, Sex.MALE);
-		repository.save(specimen);
-
+		repository.save(SPECIMEN);
 		SpecimenId searchId = new SpecimenId(SPECIMEN_ID.value());
 
-		assertEquals(Optional.of(specimen), repository.findById(searchId));
+		assertEquals(Optional.of(SPECIMEN), repository.findById(searchId));
 	}
 
 	// 存在しない標本の検索結果が空であることを検証
 	@Test
 	void returnsEmptyWhenNotFound() {
-		Specimen specimen = createSpecimen(SPECIMEN_ID, Sex.MALE);
-		repository.save(specimen);
+		repository.save(SPECIMEN);
 
 		assertEquals(Optional.empty(), repository.findById(OTHER_SPECIMEN_ID));
 	}
@@ -63,23 +66,23 @@ class InMemorySpecimenRepositoryTest {
 	// 異なる標本IDを持つ複数の標本を保存および取得できることを検証
 	@Test
 	void storesMultipleSpecimens() {
-		Specimen specimen = createSpecimen(SPECIMEN_ID, Sex.MALE);
-		repository.save(specimen);
+		repository.save(SPECIMEN);
+		repository.save(OTHER_SPECIMEN);
 
-		Specimen otherSpecimen = createSpecimen(OTHER_SPECIMEN_ID, Sex.FEMALE);
-		repository.save(otherSpecimen);
-
-		assertEquals(Optional.of(specimen), repository.findById(SPECIMEN_ID));
-		assertEquals(Optional.of(otherSpecimen), repository.findById(OTHER_SPECIMEN_ID));
+		assertEquals(Optional.of(SPECIMEN), repository.findById(SPECIMEN_ID));
+		assertEquals(Optional.of(OTHER_SPECIMEN), repository.findById(OTHER_SPECIMEN_ID));
 	}
 
 	// 保存済みの標本IDを持つ標本の情報が更新されることを検証
 	@Test
 	void updatesExistingSpecimen() {
-		Specimen specimen = createSpecimen(SPECIMEN_ID, Sex.MALE);
-		repository.save(specimen);
+		repository.save(SPECIMEN);
 
-		Specimen updatedSpecimen = createSpecimen(SPECIMEN_ID, Sex.FEMALE);
+		Specimen updatedSpecimen = createSpecimen(
+			new SpecimenId(SPECIMEN_ID.value()),
+			Sex.FEMALE
+		);
+
 		repository.save(updatedSpecimen);
 
 		Specimen retrievedSpecimen =
@@ -102,8 +105,7 @@ class InMemorySpecimenRepositoryTest {
 	// nullの標本IDによる検索が拒否されることを検証
 	@Test
 	void rejectsNullId() {
-		Specimen specimen = createSpecimen(SPECIMEN_ID, Sex.MALE);
-		repository.save(specimen);
+		repository.save(SPECIMEN);
 
 		assertThrows(IllegalArgumentException.class,
 			() -> repository.findById(null)
